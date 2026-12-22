@@ -2,7 +2,7 @@
 
 Node.js + Express + SQLite on the back, plain HTML/CSS/JavaScript on the front.
 
-## 1. Set up your MacBook (once)
+## 1. Run locally (once)
 1. Install **Node.js 24 LTS** from https://nodejs.org (download the macOS installer and open it).
 2. Install **VS Code** from https://code.visualstudio.com
 3. Open **Terminal** (press Cmd+Space, type "Terminal", press Return) and check:
