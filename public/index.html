@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortly: links and stats</title>
+<style>
+  :root { --bg:#eef2f6; --card:#fff; --ink:#14233b; --mute:#5b6b82; --line:#d5dde8; --blue:#1f5eff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Avenir Next",system-ui,sans-serif; }
+  main { max-width:960px; margin:auto; padding:32px 16px; }
+  h1 { margin:0 0 16px; } h2 { font-size:1.05rem; margin:0 0 12px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px; overflow-x:auto; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input { font:inherit; padding:10px; border:1px solid var(--line); border-radius:6px; flex:1 1 180px; }
+  input[name=url] { flex-basis:360px; }
+  button { font:inherit; padding:8px 14px; border:0; border-radius:6px; background:var(--blue); color:#fff; cursor:pointer; }
+  td button { background:none; color:var(--blue); padding:4px 8px; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .long { max-width:260px; overflow:hidden; text-overflow:ellipsis; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .row { display:grid; grid-template-columns:90px 1fr 36px; gap:8px; align-items:center; }
+  .bar { height:12px; background:var(--blue); border-radius:3px; }
+  #msg { color:var(--mute); min-height:1.5em; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shortly</h1>
+  <section>
+    <form id="form">
+      <input name="url" type="url" placeholder="https://example.com/a/very/long/address" required>
+      <input name="alias" placeholder="Custom alias (optional)">
+      <button>Shorten link</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+  <section>
+    <h2 id="scope"></h2>
+    <table><thead><tr><th>Short link</th><th>Destination</th><th>Clicks</th><th>Last click (UTC)</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </section>
+  <section><h2>Clicks in the last 7 days (UTC)</h2><div id="days"></div></section>
+  <div class="grid">
+    <section><h2>Referrers</h2><div id="referrers"></div></section>
+    <section><h2>Browsers</h2><div id="browsers"></div></section>
+    <section><h2>Devices</h2><div id="devices"></div></section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
